@@ -17,28 +17,40 @@
  // Create variable to store sensor state
 
 void setup() {
-
-    // TODO 3:
+ // TODO 3:
     // Initialize Serial communication (9600 baud rate)
+    Serial.begin(9600);
 
     // TODO 4:
     // Configure IR pin as INPUT
+    pinMode(IR_PIN, INPUT);
 
     // TODO 5:
     // Print system initialization message
+    Serial.println("IR Obstacle Detection System Initialized");
 }
 
 void loop() {
-
-    // TODO 6:
+ // TODO 6:
     // Read digital value from IR sensor
+    irState = digitalRead(IR_PIN);
 
     // TODO 7:
     // If obstacle detected
     //     Print "Obstacle Detected"
     // Else
     //     Print "No Obstacle"
+    if (irState == LOW) {   // Most IR sensors give LOW when obstacle detected
+        Serial.println("Obstacle Detected");
+    }
+    else {
+        Serial.println("No Obstacle");
+    }
+
 
     // TODO 8:
     // Add small delay (200–500ms)
+    delay(300);
+
+    
 }
